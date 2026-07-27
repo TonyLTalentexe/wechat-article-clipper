@@ -64,6 +64,13 @@ def compact_text(text: str) -> str:
     return re.sub(r"\s+", " ", normalize_text(text))
 
 
+def validate_article_url(url: str) -> str:
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"} or (parsed.hostname or "").lower() != "mp.weixin.qq.com":
+        raise ValueError("仅支持公开的 mp.weixin.qq.com 文章链接")
+    return url
+
+
 def fetch_html(url: str) -> str:
     response = requests.get(url, headers=HEADERS, timeout=45)
     response.raise_for_status()
@@ -313,6 +320,7 @@ def write_markdown(
 
 
 def clip(url: str, out_root: Path) -> Path:
+    validate_article_url(url)
     raw = fetch_html(url)
     doc = html.fromstring(raw)
     metadata = parse_metadata(raw, doc)

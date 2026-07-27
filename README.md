@@ -19,7 +19,7 @@
 ## 安装
 
 ```bash
-git clone https://github.com/YOUR_NAME/wechat-article-clipper.git
+git clone https://github.com/TonyLTalentexe/wechat-article-clipper.git
 cd wechat-article-clipper
 python3 -m pip install -e .
 ```
@@ -95,6 +95,14 @@ cp -R codex-skill/wechat-article-clipper ~/.codex/skills/
 - 不上传、不发布、不发送到第三方。
 - 若页面没有标准正文容器 `#js_content`，会停止并提示失败原因。
 - 图片下载失败时，会把失败 URL 和原因记录在 `image_manifest.json`。
+
+## 验证
+
+项目包含不访问网络的端到端测试：
+
+```bash
+python3 -m unittest discover -s tests -v
+```
 
 ## 依赖
 
